@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Alice Adventure | English Island</title>
+<style>
+:root{--ink:#44365f;--navy:#203b65;--blue:#1977a8;--sea:#1685b8;--gold:#f4c94f;--cream:#fff4d6;--pink:#ff9fbd;--mint:#8de0bd;--lav:#d9c8ff}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#fff7e5,#e8f7ff);min-height:100vh}
+header{background:linear-gradient(120deg,#26477b,#368dc0);color:white;padding:16px 18px;box-shadow:0 6px 0 #1a38601c;border-bottom:4px solid #f5cf5b}
+.top{max-width:1120px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{font-size:1.35rem;font-weight:1000;text-shadow:0 2px #20345d55}.sub{opacity:.92;font-size:.88rem}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#ffffff20;border:2px solid #ffffff45;padding:8px 12px;border-radius:24px;font-weight:800}
+main{max-width:1120px;margin:22px auto;padding:0 14px}.hero{background:linear-gradient(135deg,#fff2bf,#ffe6ee);border:3px solid white;border-radius:28px;padding:20px;box-shadow:0 7px 0 #e7d7b8,0 12px 25px #384e6b12;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.hero h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.3rem);color:#5d4383}.hero p{margin:0;color:#6d6380}.heroArt{font-size:4rem;filter:drop-shadow(0 5px #fff)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:20px}.panel{background:#fffdf8;border:3px solid white;border-radius:25px;padding:18px;box-shadow:0 7px 0 #e6d9c5,0 12px 25px #253b6412}.panel h2,.panel h3{margin-top:0;color:#5d4383}
+.level{display:flex;justify-content:space-between;align-items:center;background:#fff1cc;border:2px solid #f8d980;padding:10px 12px;border-radius:16px;margin:8px 0;font-weight:800}
+.islands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.island{border:2px solid #fff;background:linear-gradient(145deg,#fff4b7,#ffd76f);padding:10px 5px;border-radius:18px;cursor:pointer;min-height:82px;font-weight:900;color:#594276;box-shadow:0 4px 0 #e6bd57;transition:.15s}.island span{display:block;font-size:1.5rem;margin-bottom:3px}.island:hover{transform:translateY(-3px) rotate(-1deg)}.island.locked{filter:grayscale(.8);opacity:.55;background:#e6eaf2;box-shadow:0 4px 0 #c7cedb}.island.active{outline:3px solid #7eabf8;transform:translateY(-2px)}
+.stageNav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:15px 0}.stage{border:2px solid #e5dcf7;border-radius:14px;padding:10px 4px;background:#f3edff;font-weight:900;color:#6b5794;cursor:pointer}.stage.active{background:#7659c9;border-color:#7659c9;color:white;box-shadow:0 4px 0 #574096}
+.content{min-height:300px;background:linear-gradient(135deg,#f5fbff,#fff8ff);border:2px dashed #d4dff8;border-radius:20px;padding:18px}.wordcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.word{background:white;border:2px solid #e7e2ff;border-radius:18px;padding:15px;text-align:center;box-shadow:0 4px 0 #e5ddf5}.emoji{font-size:2.2rem}.eng{font-size:1.25rem;font-weight:1000;margin:7px 0;color:#4f3c7c}.btn{border:0;border-radius:15px;padding:11px 16px;background:#6f8eea;color:white;font-weight:900;cursor:pointer;margin:5px 4px 5px 0;box-shadow:0 4px 0 #4c68b8}.btn.secondary{background:#ffdc7b;color:#594276;box-shadow:0 4px 0 #d4ae50}.btn.green{background:#65cfa6;color:#225d49;box-shadow:0 4px 0 #40a981}.btn.pink{background:#ffabc7;color:#65334a;box-shadow:0 4px 0 #df7fa3}.question{background:white;border:2px solid #e8e1f9;padding:16px;border-radius:18px;margin:12px 0;box-shadow:0 4px 0 #e7dff3}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.answer{border:2px solid #e4e8f8;background:#fff9e9;border-radius:14px;padding:12px;cursor:pointer;font-weight:900;color:#554275}.answer:hover{border-color:#7d9ff1;background:#edf5ff}.feedback{font-weight:900;min-height:24px;margin:10px 0}.progressbar{height:10px;background:#e7ebf5;border-radius:10px;overflow:hidden}.progressbar div{height:100%;background:linear-gradient(90deg,var(--mint),var(--blue));width:0%}.small{font-size:.85rem;color:#817795}.notice{background:#fff3ce;border:2px solid #ffe08a;border-radius:16px;padding:12px;font-size:.9rem;margin-top:12px}
+footer{text-align:center;padding:25px;color:#817795;font-size:.85rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.islands{grid-template-columns:repeat(4,1fr)}.stageNav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.islands{grid-template-columns:repeat(3,1fr)}.answers{grid-template-columns:1fr}}
+
+.mapWorld{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,#42afd5,#197ba8 68%,#145e8b);border:3px solid #fff;min-height:940px;padding:18px 10px;box-shadow:inset 0 0 28px #0c4e7b55}
+.mapTitle{text-align:center;position:relative;z-index:2;color:#ffe17a;font-size:1.15rem;font-weight:1000;text-shadow:0 3px #15557c;margin:0 0 10px}
+.routeSvg{position:absolute;left:0;top:50px;width:100%;height:860px;z-index:0;pointer-events:none}
+.mapIsland{position:absolute;width:118px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;cursor:pointer;z-index:2}
+.mapIsland .land{position:absolute;inset:18px 3px 0;background:linear-gradient(#9bd66e,#63b85b);border:6px solid #ffe27c;border-radius:55% 45% 50% 50%;transform:rotate(-6deg);z-index:-1}
+.mapIsland .symbol{font-size:1.45rem;line-height:1}.mapIsland .num{background:#fff4c9;border:3px solid #f5c84e;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-weight:1000;color:#5a4274}
+.mapIsland .name{font-size:.68rem;font-weight:1000;text-align:center;color:#fff;text-shadow:0 2px 3px #154f79;max-width:108px}
+.mapIsland.locked{filter:grayscale(.7) opacity(.7)}.mapIsland.locked .land{background:#a9b6c7;border-color:#c9d2df}
+.mapIsland.done .land{background:linear-gradient(#b5ec83,#70c86c);border-color:#ffe67d}
+.mapIsland.current{animation:floatIsland 1.7s ease-in-out infinite;filter:drop-shadow(0 0 10px #fff17c)}
+.mapIsland.current .num{background:#ffed7d;box-shadow:0 0 0 5px #ffed7d55}
+@keyframes floatIsland{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mapBoat{position:absolute;z-index:3;font-size:2.7rem;filter:drop-shadow(0 5px 2px #06456b);transform:rotate(-12deg);transition:all .7s}
+.mapGuide{position:absolute;right:10px;bottom:12px;z-index:4;background:#fff5ce;border:3px solid #f4ca52;border-radius:20px;padding:8px;display:flex;align-items:center;gap:6px;box-shadow:0 5px 0 #0d5684;color:#5b4382}.mapGuide .fox{font-size:2rem}
+.mapLegend{position:relative;z-index:2;color:white;background:#0c568555;border:1px solid #ffffff35;border-radius:14px;padding:10px;margin:12px 3px 0;font-size:.8rem}
+@media(max-width:480px){.mapWorld{min-height:940px}.mapIsland{width:105px;height:92px}.mapIsland .name{font-size:.62rem}.mapBoat{font-size:2.3rem}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🦊 Teacher Alice Adventure</div><div class="sub">Learn English • Explore islands • Earn rewards</div></div><div class="stats"><div class="pill">⭐ Điểm: <b id="points">0</b></div><div class="pill">🪙 Xu: <b id="coins">0</b></div><div class="pill">🏅 Huy hiệu: <b id="badges">0</b></div></div></div></header>
+<main>
+<section class="hero"><div><h1>🌈 Chào nhà thám hiểm nhí!</h1><p>Học trước – luyện tập – ôn tập – chơi game – kiểm tra để mở đảo tiếp theo.</p><p class="small">Chọn đảo đã mở khóa ở bên dưới để bắt đầu hành trình.</p></div><div class="heroArt">🦊🗺️🏝️</div></section>
+<div class="layout">
+<aside class="panel"><h2>🗺️ Bản đồ đảo kỳ thú</h2><div id="levels"></div><div class="notice">🔒 Hoàn thành bài kiểm tra đạt 80% để mở đảo tiếp theo. Tiến trình lưu trên thiết bị này.</div><button class="btn secondary" onclick="resetProgress()">Đặt lại tiến trình</button></aside>
+<section class="panel"><h2 id="islandTitle">🏝️ Đảo 1 – Greetings</h2><div class="small" id="islandDesc">Level 0 • Beginner</div><div class="stageNav" id="stageNav"></div><div class="content" id="content"></div></section>
+</div>
+</main><footer>Teacher Alice Adventure • Prototype học tập tiếng Anh • © Teacher Alice</footer>
+<script>
+const levels=[
+{name:"Level 0 • Beginner",emoji:"🌱",topics:["Greetings","Classroom","Colors","Numbers","My Family","My Body","Animals","Food","Toys","My Home"]},
+{name:"Level 1 • Foundation",emoji:"🌼",topics:["School Things","Feelings","Actions","Clothes","Pets","Fruit","My Day","Weather","Places","Review 1"]},
+{name:"Level 2 • Explorer",emoji:"🧭",topics:["My Friends","At School","Sports","Hobbies","Rooms","Transport","Seasons","Jobs","Shopping","Review 2"]},
+{name:"Level 3 • Adventurer",emoji:"🚀",topics:["Daily Routines","Healthy Life","Town","Directions","Past Events","Abilities","Nature","Travel","Stories","Review 3"]},
+{name:"Level 4 • Champion",emoji:"🏆",topics:["Our World","Comparisons","Future Plans","Experiences","Giving Advice","Problem Solving","Science","Culture","Big Challenge","Final Quest"]}
+];
+const data={
+"Greetings":[["👋","Hello"],["😊","How are you?"],["🙂","I’m fine."],["🌞","Good morning"]],
+"Classroom":[["📘","book"],["✏️","pencil"],["🪑","chair"],["🎒","bag"]],
+"Colors":[["🔴","red"],["🔵","blue"],["🟡","yellow"],["🟢","green"]],
+"Numbers":[["1️⃣","one"],["2️⃣","two"],["3️⃣","three"],["4️⃣","four"]],
+"My Family":[["👩","mother"],["👨","father"],["👧","sister"],["👦","brother"]],
+"My Body":[["👁️","eyes"],["👂","ears"],["👃","nose"],["👄","mouth"]],
+"Animals":[["🐱","cat"],["🐶","dog"],["🐰","rabbit"],["🐦","bird"]],
+"Food":[["🍎","apple"],["🍌","banana"],["🥛","milk"],["🍞","bread"]],
+"Toys":[["🧸","teddy bear"],["⚽","ball"],["🪁","kite"],["🚗","car"]],
+"My Home":[["🏠","house"],["🛏️","bed"],["🪑","chair"],["🚪","door"]]
+};
+const stages=["Learn","Practice","Review","Game","Test"];let island=0,stage=0,questionIndex=0,score=0,answered=false;
+let saved=JSON.parse(localStorage.getItem("aliceAdventure")||'{"unlocked":1,"points":0,"coins":0,"badges":0}');
+function save(){localStorage.setItem("aliceAdventure",JSON.stringify(saved));document.getElementById("points").textContent=saved.points;document.getElementById("coins").textContent=saved.coins;document.getElementById("badges").textContent=saved.badges}
+function allIslands(){return levels.flatMap((l,li)=>l.topics.map((t,ti)=>({level:li,topic:t,num:li*10+ti+1})))}
+function renderMap(){
+ const el=document.getElementById("levels");
+ const items=allIslands();
+ const spots=items.map((it,i)=>({x:i%2===0?20:72,y:42+i*82}));
+ let s='<div class="mapWorld"><div class="mapTitle">🌊 50 ĐẢO KỲ THÚ 🌊</div><svg class="routeSvg" viewBox="0 0 100 860" preserveAspectRatio="none"><path d="M25 35 C85 100 15 150 70 220 S15 315 65 390 S12 485 70 560 S15 660 60 760 S20 810 50 845" fill="none" stroke="#ffe6a0" stroke-width="1.5" stroke-dasharray="2 3" opacity=".8"/></svg>';
+ items.forEach((it,i)=>{
+  const p=spots[i],open=it.num<=saved.unlocked,done=it.num<saved.unlocked,now=it.num===saved.unlocked;
+  const cls="mapIsland"+(!open?" locked":"")+(done?" done":"")+(now?" current":"");
+  const icon=done?"⭐":open?"🏝️":"🔒";
+  const click=open?`island=${i};stage=0;render();`:`alert('Đảo đang khóa. Hãy hoàn thành bài kiểm tra đảo trước nhé!')`;
+  s+=`<button class="${cls}" style="left:calc(${p.x}% - 55px);top:${p.y}px" onclick="${click}"><span class="land"></span><span class="symbol">${icon}</span><span class="num">${it.num}</span><span class="name">${it.topic}</span></button>`;
+ });
+ const boat=spots[Math.max(0,Math.min(saved.unlocked-1,49))];
+ s+=`<div class="mapBoat" style="left:calc(${boat.x}% - 10px);top:${boat.y+45}px">⛵</div><div class="mapGuide"><span class="fox">🦊</span><div><b>Foxi</b><br><small>Chọn đảo sáng nhé!</small></div></div><div class="mapLegend">🏝️ Đã mở &nbsp; ⭐ Hoàn thành &nbsp; 🔒 Đang khóa<br>⛵ Thuyền đồng hành cùng em</div></div>`;
+ el.innerHTML=s;
+}
+
+function current(){return allIslands()[island]}
+function render(){let c=current();document.getElementById("islandTitle").textContent="🏝️ Đảo "+c.num+" – "+c.topic;document.getElementById("islandDesc").textContent=levels[c.level].name;document.getElementById("stageNav").innerHTML=stages.map((s,i)=>`<button class="stage ${i===stage?"active":""}" onclick="stage=${i};questionIndex=0;score=0;answered=false;renderContent()">${i+1}. ${s}</button>`).join("");renderContent();renderMap();save()}
+const viMeaning={"Hello":"Xin chào","How are you?":"Bạn khỏe không?","I’m fine.":"Tôi khỏe.","Good morning":"Chào buổi sáng","book":"quyển sách","pencil":"bút chì","chair":"cái ghế","bag":"cặp sách","red":"màu đỏ","blue":"màu xanh dương","yellow":"màu vàng","green":"màu xanh lá","one":"một","two":"hai","three":"ba","four":"bốn","mother":"mẹ","father":"bố","sister":"chị/em gái","brother":"anh/em trai","eyes":"đôi mắt","ears":"đôi tai","nose":"mũi","mouth":"miệng","cat":"con mèo","dog":"con chó","rabbit":"con thỏ","bird":"con chim","apple":"quả táo","banana":"quả chuối","milk":"sữa","bread":"bánh mì","teddy bear":"gấu bông","ball":"quả bóng","kite":"diều","car":"ô tô","house":"ngôi nhà","bed":"giường","door":"cánh cửa"};
+function vocab(){return (data[current().topic]||[["🌟",current().topic],["💬","I like it."],["🗣️","What is it?"],["🎯","It is fun."]]).map(x=>[x[0],x[1],viMeaning[x[1]]||"Nghĩa tiếng Việt sẽ được cập nhật theo chủ đề"])}
+function speak(text){if(!("speechSynthesis"in window)){alert("Thiết bị chưa hỗ trợ đọc tiếng Anh.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.82;u.pitch=1.05;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang==="en-US")||voices.find(x=>x.lang==="en-GB")||voices.find(x=>x.lang.toLowerCase().startsWith("en"));if(v)u.voice=v;speechSynthesis.speak(u)}
+function renderContent(){let el=document.getElementById("content"),v=vocab();if(stage===0){el.innerHTML="<h2>📚 Learn – Học từ mới</h2><p>Nghe, nhìn và đọc theo các từ/câu dưới đây.</p><div class='wordcards'>"+v.map(x=>`<div class="word"><div class="emoji">${x[0]}</div><div class="eng">${x[1]}</div><div style="font-weight:700;color:#4d6688">${x[2]}</div><button class="btn" onclick="speak('${x[1].replace(/'/g,"\\'")}')">🔊 Listen</button></div>`).join("")+"</div><p><b>Say it!</b> Nghe mẫu rồi đọc to 2 lần nhé.</p>";}
+else if(stage===1||stage===2||stage===3||stage===4){let title=["","✍️ Practice – Luyện tập","🔁 Review – Ôn tập","🎮 Game – Chơi nhận xu","📝 Test – Kiểm tra"][stage];el.innerHTML=`<h2>${title}</h2><p>Luyện nhiều dạng: chọn từ theo nghĩa tiếng Việt, nhận diện hình và nghe chọn từ. ${stage===4?"Cần đạt 80% để mở đảo tiếp theo.":""}</p><div id="quiz"></div><div class="feedback" id="feedback"></div><button class="btn" id="next" onclick="nextQ()" style="display:none">Câu tiếp theo ➜</button><div class="small" id="counter"></div>`;makeQuestion()}
+}
+function makeQuestion(){let v=vocab(),item=v[questionIndex%v.length],options=[item[1],...v.filter(x=>x[1]!==item[1]).map(x=>x[1]).slice(0,3)].sort(()=>Math.random()-.5);document.getElementById("counter").textContent=`Câu ${questionIndex+1}/5`;document.getElementById("quiz").innerHTML=`<div class="question"><div style="font-size:2.5rem">${item[0]}</div><p><b>Chọn từ tiếng Anh đúng với nghĩa:</b> <span style="color:#4d6688">${item[2]}</span></p><button class="btn" onclick="speak('${item[1].replace(/'/g,"\\'")}')">🔊 Nghe câu hỏi</button><div class="answers">${options.map(o=>`<button class="answer" onclick="check('${o.replace(/'/g,"\\'")}','${item[1].replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div></div>`;document.getElementById("next").style.display="none";answered=false}
+function check(choice,correct){if(answered)return;answered=true;let f=document.getElementById("feedback");if(choice===correct){f.textContent="🎉 Correct! Great job!";f.style.color="#15956c";score++;}else{f.textContent="💡 Đáp án đúng: "+correct;f.style.color="#d45a78"}document.querySelectorAll(".answer").forEach(b=>b.disabled=true);document.getElementById("next").style.display="inline-block"}
+function nextQ(){questionIndex++;if(questionIndex<5){makeQuestion();return}let f=document.getElementById("feedback");if(stage===4){let percent=score*20;f.textContent=`Kết quả: ${score}/5 (${percent}%).`;if(percent>=80){saved.points+=50;saved.coins+=10;saved.badges+=1;if(island+2>saved.unlocked)saved.unlocked=island+2;f.textContent+=" 🏅 Đạt! Đã nhận 50 điểm, 10 xu và huy hiệu. Đảo tiếp theo đã mở!";}else f.textContent+=" Chưa đạt 80%. Hãy luyện tập rồi thử lại nhé.";save();renderMap()}else{saved.points+=score*5;saved.coins+=score;save();f.textContent=`Hoàn thành! Bạn đúng ${score}/5. Nhận ${score*5} điểm và ${score} xu. Chuyển sang phần tiếp theo hoặc chơi lại.`}document.getElementById("next").style.display="none";document.getElementById("quiz").innerHTML="<div class='question'><h3>🌟 Well done!</h3><p>Hãy chọn phần học tiếp theo ở thanh phía trên.</p></div>"}
+function resetProgress(){if(confirm("Xóa toàn bộ điểm và tiến trình trên thiết bị này?")){saved={unlocked:1,points:0,coins:0,badges:0};island=0;stage=0;save();render()}}
+speechSynthesis?.getVoices?.();render();
+</script>
+</body>
+</html>
